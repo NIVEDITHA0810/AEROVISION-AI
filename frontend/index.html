@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroVision AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>🌍 AeroVision AI</h2>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#monitoring">Live Monitoring</a>
+            <a href="#predictions">AI Predictions</a>
+            <a href="#about">About Project</a>
+        </nav>
+        <p class="location">📍 Bengaluru, India</p>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Air Quality Intelligence</h1>
+                <p>Monitor, understand and predict Bengaluru's air quality.</p>
+            </div>
+            <span class="status">● System Online</span>
+        </header>
+
+        <section id="dashboard">
+            <h2>Air Quality Dashboard</h2>
+            <div class="cards">
+                <div class="card">
+                    <p>Air Quality Index</p>
+                    <h2 id="aqi">--</h2>
+                    <span id="aqi-label">Loading...</span>
+                </div>
+                <div class="card">
+                    <p>PM2.5</p>
+                    <h2 id="pm25">--</h2>
+                    <span>µg/m³</span>
+                </div>
+                <div class="card">
+                    <p>PM10</p>
+                    <h2 id="pm10">--</h2>
+                    <span>µg/m³</span>
+                </div>
+                <div class="card">
+                    <p>Temperature</p>
+                    <h2 id="temperature">--</h2>
+                    <span>°C</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="monitoring">
+            <h2>Pollution Monitoring</h2>
+            <div class="chart-container">
+                <canvas id="pollutionChart"></canvas>
+            </div>
+        </section>
+
+        <section id="predictions">
+            <h2>AI Pollution Prediction</h2>
+            <div class="prediction-card">
+                <p>Explore predicted air quality using our AI model.</p>
+                <button id="predictBtn">Generate Prediction</button>
+                <h3 id="predictionResult">Prediction will appear here.</h3>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About AeroVision AI</h2>
+            <p>
+                AeroVision AI explores air pollution patterns,
+                monitors environmental indicators and predicts
+                air quality using data science and machine learning.
+            </p>
+        </section>
+
+        <footer>
+            © 2026 AeroVision AI | Built by Team Bengaluru
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
