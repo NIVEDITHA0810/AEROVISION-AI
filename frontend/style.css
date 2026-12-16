@@ -26,12 +26,12 @@ body {
     background-color: var(--paper);
     background-image:
         linear-gradient(
-            rgba(242, 238, 228, 0.88),
-            rgba(242, 238, 228, 0.88)
+            rgba(242, 238, 228, 0.20),
+            rgba(242, 238, 228, 0.20)
         ),
-        url("./atmosphere-bg.png");
+        url("./background.png");
     background-size: cover;
-    background-position: center;
+    background-position: center center;
     background-attachment: fixed;
     background-repeat: no-repeat;
     color: var(--ink);
@@ -217,11 +217,6 @@ main {
     border-bottom: 1px solid var(--line);
 }
 
-.eyebrow {
-    color: var(--orange);
-    margin-bottom: 22px;
-}
-
 .hero-copy h1,
 .about-layout h2 {
     font-family: "Playfair Display", serif;
@@ -390,22 +385,29 @@ section:not(.hero-section) {
     padding-bottom: 5px;
 }
 
-/* METRIC CARDS */
+/* ASYMMETRICAL METRIC CARDS */
 
 .metrics-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 13px;
 }
 
 .metric-card {
-    background: var(--white);
+    grid-column: span 2;
+    background: rgba(250, 248, 242, 0.94);
     border: 1px solid var(--line);
     padding: 23px 19px;
     min-height: 170px;
     position: relative;
     overflow: hidden;
     transition: transform 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.metric-card:nth-child(1),
+.metric-card:nth-child(2) {
+    grid-column: span 3;
 }
 
 .metric-card:hover {
@@ -413,7 +415,7 @@ section:not(.hero-section) {
 }
 
 .metric-featured {
-    background: #e8d9c8;
+    background: rgba(232, 217, 200, 0.96);
     border-color: #d9c1a8;
 }
 
@@ -465,9 +467,10 @@ section:not(.hero-section) {
 
 .chart-panel,
 .map-panel {
-    background: var(--white);
+    background: rgba(250, 248, 242, 0.96);
     border: 1px solid var(--line);
     padding: 25px;
+    backdrop-filter: blur(5px);
 }
 
 .chart-intro,
@@ -525,18 +528,67 @@ section:not(.hero-section) {
     color: var(--muted);
 }
 
-/* MAP */
+/* MAP - 3D BENGALURU ATLAS */
 
 #pollutionMap {
-    height: 440px;
+    height: 500px;
     width: 100%;
     margin-top: 23px;
     border: 1px solid var(--line);
     z-index: 1;
+    overflow: hidden;
+    background: #e8e1d3;
 }
 
-.leaflet-container {
+.maplibregl-map {
     font-family: "DM Sans", sans-serif;
+}
+
+.maplibregl-ctrl-group {
+    border: 1px solid var(--line) !important;
+    border-radius: 2px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(36, 37, 31, 0.12) !important;
+}
+
+.maplibregl-ctrl-group button {
+    margin: 0;
+    background-color: var(--white);
+    width: 30px;
+    height: 30px;
+}
+
+.maplibregl-ctrl-group button:hover {
+    background-color: var(--paper-dark);
+}
+
+.maplibregl-ctrl-attrib {
+    background: rgba(250, 248, 242, 0.9) !important;
+    color: var(--muted) !important;
+    font-size: 9px !important;
+}
+
+.maplibregl-ctrl-scale {
+    background: rgba(250, 248, 242, 0.85) !important;
+    border-color: var(--orange) !important;
+    color: var(--ink) !important;
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+}
+
+.maplibregl-popup-content {
+    background: var(--white);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 13px 17px;
+}
+
+.maplibregl-popup-tip {
+    border-top-color: var(--white) !important;
 }
 
 /* PREDICTION */
@@ -659,6 +711,63 @@ footer {
     text-align: right;
 }
 
+/* POLLUTION LEVEL LEGEND */
+
+.pollution-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.legend-title {
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.legend-items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.legend-items span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.legend-dot.low {
+    background: #6b9275;
+}
+
+.legend-dot.moderate {
+    background: #d6ae54;
+}
+
+.legend-dot.high {
+    background: #c87948;
+}
+
+.legend-dot.very-high {
+    background: #a94d43;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1100px) {
@@ -672,11 +781,21 @@ footer {
     }
 
     .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric-card,
+    .metric-card:nth-child(1),
+    .metric-card:nth-child(2) {
+        grid-column: span 1;
     }
 }
 
 @media (max-width: 720px) {
+    body {
+        background-attachment: scroll;
+    }
+
     .page-shell {
         display: block;
     }
@@ -750,6 +869,7 @@ footer {
     }
 
     .metric-card {
+        grid-column: span 1;
         padding: 17px 13px;
         min-height: 150px;
     }
@@ -773,7 +893,7 @@ footer {
     }
 
     #pollutionMap {
-        height: 350px;
+        height: 400px;
     }
 
     .prediction-panel {
@@ -806,6 +926,15 @@ footer {
     .source-credits {
         text-align: left;
     }
+
+    .pollution-legend {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .legend-items {
+        gap: 12px;
+    }
 }
 
 @media (max-width: 380px) {
@@ -816,77 +945,5 @@ footer {
     .section-heading {
         align-items: start;
         flex-direction: column;
-    }
-}
-
-/* ADDITIONAL DISPLAY ELEMENTS */
-
-/* POLLUTION LEVEL LEGEND */
-
-.pollution-legend {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 17px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.legend-title {
-    font-family: "DM Mono", monospace;
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: var(--muted);
-}
-
-.legend-items {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-.legend-items span {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.legend-dot {
-    width: 8px;
-    height: 8px;
-    display: inline-block;
-    border-radius: 50%;
-}
-
-.legend-dot.low {
-    background: #6b9275;
-}
-
-.legend-dot.moderate {
-    background: #d6ae54;
-}
-
-.legend-dot.high {
-    background: #c87948;
-}
-
-.legend-dot.very-high {
-    background: #a94d43;
-}
-
-/* MOBILE DISPLAY */
-
-@media (max-width: 720px) {
-    .pollution-legend {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .legend-items {
-        gap: 12px;
     }
 }

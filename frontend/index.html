@@ -11,8 +11,9 @@
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 
@@ -175,21 +176,20 @@
                     <p class="eyebrow">03 / GEOSPATIAL EXPLORATION</p>
                     <h2>The Bengaluru atlas</h2>
                 </div>
-                <span class="data-note">CITY VIEW</span>
+                <span class="data-note">3D CITY VIEW</span>
             </div>
 
             <div class="map-panel">
                 <div class="map-header">
                     <div>
                         <h3>Urban geography</h3>
-                        <p>Explore the geographical context of Bengaluru.</p>
+                        <p>Explore Bengaluru through an interactive 3D city view.</p>
                     </div>
                     <span class="map-coordinate">12.9716° N · 77.5946° E</span>
                 </div>
 
                 <div id="pollutionMap"></div>
 
-                <!-- POLLUTION LEVEL LEGEND -->
                 <div class="pollution-legend">
                     <span class="legend-title">POLLUTION LEVEL KEY</span>
 
@@ -202,7 +202,7 @@
                 </div>
 
                 <div class="map-footer">
-                    <span>BASE MAP / OPENSTREETMAP</span>
+                    <span>SATELLITE / ESRI · 3D BUILDINGS / OPENFREEMAP</span>
                     <span>POLLUTION OVERLAY NOT YET CONNECTED</span>
                 </div>
             </div>
@@ -269,14 +269,28 @@
             <span>AEROVISION AI © 2026</span>
             <span>BUILT FOR A CLEARER PERSPECTIVE.</span>
             <span class="source-credits">
-                SOURCES: WEATHER API · POLLUTION GRID DATA · OPENSTREETMAP
+                SOURCES: WEATHER API · POLLUTION GRID DATA · OPENSTREETMAP · ESRI
                 <br>ML MODEL INTEGRATION PENDING
             </span>
         </footer>
     </main>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="script.js"></script>
+<script type="module">
+    import * as maplibregl from
+        "https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs";
+
+    window.maplibregl = maplibregl;
+
+    const appScript = document.createElement("script");
+    appScript.src = "script.js";
+
+    appScript.onerror = function () {
+        console.error("Could not load script.js");
+    };
+
+    document.body.appendChild(appScript);
+</script>
+
 </body>
 </html>

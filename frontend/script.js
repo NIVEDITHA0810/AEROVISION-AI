@@ -2,6 +2,7 @@
 const API_BASE_URL =
     "https://aerovision-backend-jzs0.onrender.com";
 
+
 // 1. FETCH POLLUTION DATA
 
 async function getPollutionData() {
@@ -150,45 +151,274 @@ if (predictBtn) {
 }
 
 
-// 4. BENGALURU MAP
+// 4. SATELLITE 3D BENGALURU MAP
 
 const mapContainer =
     document.getElementById("pollutionMap");
 
-if (mapContainer && typeof L !== "undefined") {
+const maplibregl = window.maplibregl;
 
-    const map = L.map("pollutionMap").setView(
-        [12.9716, 77.5946],
-        11
+if (mapContainer && maplibregl) {
+
+    const bengaluruCoordinates = [77.5946, 12.9716];
+
+    const map = new maplibregl.Map({
+
+        container: "pollutionMap",
+
+        style: "https://tiles.openfreemap.org/styles/liberty",
+
+        center: bengaluruCoordinates,
+
+        zoom: 15,
+
+        pitch: 60,
+
+        bearing: -20,
+
+        maxPitch: 75,
+
+        canvasContextAttributes: {
+            antialias: true
+        },
+
+        attributionControl: {
+            compact: false
+        }
+    });
+
+
+    // ZOOM, ROTATION AND COMPASS CONTROLS
+
+    map.addControl(
+        new maplibregl.NavigationControl({
+            visualizePitch: true
+        }),
+        "top-right"
     );
 
-    L.tileLayer(
-        "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
-        {
-            attribution: "&copy; OpenStreetMap contributors",
-            maxZoom: 19
-        }
-    ).addTo(map);
 
-    const cityMarker = L.circleMarker(
-        [12.9716, 77.5946],
-        {
-            radius: 9,
-            color: "#c45b36",
-            weight: 2,
-            fillColor: "#c45b36",
-            fillOpacity: 0.8
-        }
-    ).addTo(map);
+    // SCALE CONTROL
 
-    cityMarker.bindPopup(
-        "<b>Bengaluru</b><br>City reference location"
+    map.addControl(
+        new maplibregl.ScaleControl({
+            maxWidth: 100,
+            unit: "metric"
+        }),
+        "bottom-left"
     );
 
-    console.log("Bengaluru map initialized.");
+
+    // ADD SATELLITE IMAGERY AND 3D BUILDINGS
+
+    map.on("load", function () {
+
+        // 1. SATELLITE IMAGERY SOURCE
+
+        map.addSource("aerovision-satellite", {
+
+            type: "raster",
+
+            tiles: [
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+            ],
+
+            tileSize: 256,
+
+            attribution:
+                "Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+        });
+
+
+        // 2. ADD SATELLITE IMAGERY AS THE BASE MAP
+
+        map.addLayer({
+
+            id: "aerovision-satellite-layer",
+
+            type: "raster",
+
+            source: "aerovision-satellite",
+
+            paint: {
+                "raster-opacity": 1
+            }
+
+        }, map.getStyle().layers[0].id);
+
+
+        // 3. MAKE VECTOR FILL LAYERS TRANSPARENT
+
+        const existingLayers = map.getStyle().layers;
+
+        existingLayers.forEach(function (layer) {
+
+            if (layer.type === "fill") {
+
+                map.setPaintProperty(
+                    layer.id,
+                    "fill-opacity",
+                    0
+                );
+            }
+
+            if (layer.type === "background") {
+
+                map.setPaintProperty(
+                    layer.id,
+                    "background-opacity",
+                    0
+                );
+            }
+        });
+
+
+        // 4. ADD OPENFREEMAP BUILDING VECTOR SOURCE
+
+        map.addSource("openfreemap-buildings", {
+
+            type: "vector",
+
+            url: "https://tiles.openfreemap.org/planet"
+
+        });
+
+
+        // 5. FIND FIRST LABEL LAYER
+
+        const layers = map.getStyle().layers;
+
+        let labelLayerId;
+
+        for (const layer of layers) {
+
+            if (
+                layer.type === "symbol" &&
+                layer.layout &&
+                layer.layout["text-field"]
+            ) {
+                labelLayerId = layer.id;
+                break;
+            }
+        }
+
+
+        // 6. ADD 3D BUILDINGS
+
+        const buildingLayer = {
+
+            id: "aerovision-3d-buildings",
+
+            source: "openfreemap-buildings",
+
+            "source-layer": "building",
+
+            type: "fill-extrusion",
+
+            minzoom: 13,
+
+            filter: [
+                "!=",
+                ["get", "hide_3d"],
+                true
+            ],
+
+            paint: {
+
+                "fill-extrusion-color": [
+                    "case",
+                    ["has", "colour"],
+                    ["get", "colour"],
+                    "#c9a88d"
+                ],
+
+                "fill-extrusion-height": [
+                    "interpolate",
+                    ["linear"],
+                    ["zoom"],
+                    13, 0,
+                    15, [
+                        "coalesce",
+                        ["get", "render_height"],
+                        8
+                    ]
+                ],
+
+                "fill-extrusion-base": [
+                    "interpolate",
+                    ["linear"],
+                    ["zoom"],
+                    13, 0,
+                    15, [
+                        "coalesce",
+                        ["get", "render_min_height"],
+                        0
+                    ]
+                ],
+
+                "fill-extrusion-opacity": 0.85
+            }
+        };
+
+
+        if (labelLayerId) {
+
+            map.addLayer(
+                buildingLayer,
+                labelLayerId
+            );
+
+        } else {
+
+            map.addLayer(buildingLayer);
+        }
+
+
+        console.log("AeroVision satellite imagery loaded.");
+        console.log("AeroVision 3D buildings loaded.");
+
+
+        // 7. BENGALURU REFERENCE MARKER
+
+        const cityPopup = new maplibregl.Popup({
+            offset: 25
+        }).setHTML(
+            "<strong>Bengaluru</strong><br>City reference location"
+        );
+
+
+        new maplibregl.Marker({
+            color: "#c45b36"
+        })
+
+            .setLngLat(bengaluruCoordinates)
+
+            .setPopup(cityPopup)
+
+            .addTo(map);
+
+
+        console.log("Bengaluru satellite 3D map initialized.");
+
+    });
+
+
+    // MAP ERROR HANDLING
+
+    map.on("error", function (event) {
+
+        console.error(
+            "Satellite 3D map error:",
+            event.error
+        );
+
+    });
 
 } else {
-    console.warn("Leaflet or map container not found.");
+
+    console.warn(
+        "MapLibre or map container not found."
+    );
 }
 
 
@@ -198,6 +428,7 @@ const navLinks =
     document.querySelectorAll(".nav-link");
 
 navLinks.forEach(link => {
+
     link.addEventListener("click", function () {
 
         navLinks.forEach(item => {
@@ -205,10 +436,14 @@ navLinks.forEach(link => {
         });
 
         this.classList.add("active");
+
     });
+
 });
 
 
 // 6. DASHBOARD STATUS
 
-console.log("AeroVision — Urban Atmosphere Atlas loaded.");
+console.log(
+    "AeroVision — Urban Atmosphere Atlas loaded."
+);
