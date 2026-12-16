@@ -4,6 +4,10 @@ from flask_cors import CORS
 from pathlib import Path
 import json
 import os
+import urllib.request
+import urllib.error
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from services.simulation_service import simulation
 
@@ -123,52 +127,74 @@ def get_pollution_grid():
         }), 500
 
 
-# Weather data - kept separate from bus readings
+
+# Live weather forecast from Open-Meteo
+
 @app.route("/api/weather", methods=["GET"])
 def get_weather():
     try:
-        data = load_data("weather_data.json")
+        latitude = 12.935
+        longitude = 77.625
+        timezone = "Asia/Kolkata"
 
-        if data is None:
-            return jsonify({
-                "status": "error",
-                "message": "weather_data.json not found"
-            }), 404
+        url = (
+            "https://api.open-meteo.com/v1/forecast"
+            f"?latitude={latitude}"
+            f"&longitude={longitude}"
+            "&hourly=temperature_2m,relative_humidity_2m,"
+            "precipitation,wind_speed_10m"
+            "&forecast_days=2"
+            f"&timezone={timezone}"
+        )
+
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": "AeroVision-AI/1.0"}
+        )
+
+        with urllib.request.urlopen(request, timeout=15) as response:
+            forecast_data = json.loads(
+                response.read().decode("utf-8")
+            )
+
+        hourly = forecast_data["hourly"]
+        times = hourly["time"]
+
+        current_time = datetime.now(
+            ZoneInfo(timezone)
+        ).replace(minute=0, second=0, microsecond=0)
+
+        weather = []
+
+        for i, timestamp in enumerate(times):
+            forecast_time = datetime.fromisoformat(
+                timestamp
+            ).replace(tzinfo=ZoneInfo(timezone))
+
+            if forecast_time < current_time:
+                continue
+
+            weather.append({
+                "timestamp": timestamp,
+                "temperature": hourly["temperature_2m"][i],
+                "humidity": hourly["relative_humidity_2m"][i],
+                "precipitation": hourly["precipitation"][i],
+                "wind_speed": hourly["wind_speed_10m"][i]
+            })
+
+            if len(weather) >= 24:
+                break
 
         return jsonify({
             "status": "success",
             "data_type": "forecast",
-            "count": len(data),
-            "weather": data
+            "source": "Open-Meteo",
+            "timezone": timezone,
+            "count": len(weather),
+            "weather": weather
         })
 
-    except (json.JSONDecodeError, OSError) as error:
-        return jsonify({
-            "status": "error",
-            "message": str(error)
-        }), 500
-
-
-# Pollution hotspots
-@app.route("/api/hotspots", methods=["GET"])
-def get_hotspots():
-    try:
-        data = load_data("pollution_hotspots.json")
-
-        if data is None:
-            return jsonify({
-                "status": "error",
-                "message": "pollution_hotspots.json not found"
-            }), 404
-
-        return jsonify({
-            "status": "success",
-            "data_type": "estimated",
-            "count": len(data),
-            "hotspots": data
-        })
-
-    except (json.JSONDecodeError, OSError) as error:
+    except Exception as error:
         return jsonify({
             "status": "error",
             "message": str(error)
