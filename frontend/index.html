@@ -4,87 +4,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AeroVision AI</title>
+
+    <title>AeroVision AI | Air Quality Intelligence</title>
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
+
 <body>
+
+    <!-- Sidebar -->
     <aside class="sidebar">
         <h2>🌍 AeroVision AI</h2>
+
         <nav>
             <a href="#dashboard">Dashboard</a>
             <a href="#monitoring">Live Monitoring</a>
+            <a href="#pollutionMapSection">Pollution Map</a>
             <a href="#predictions">AI Predictions</a>
             <a href="#about">About Project</a>
         </nav>
+
         <p class="location">📍 Bengaluru, India</p>
     </aside>
 
     <main>
+
+        <!-- Header -->
         <header>
             <div>
                 <h1>Air Quality Intelligence</h1>
                 <p>Monitor, understand and predict Bengaluru's air quality.</p>
             </div>
+
             <span class="status">● System Online</span>
         </header>
 
+        <!-- Dashboard -->
         <section id="dashboard">
             <h2>Air Quality Dashboard</h2>
+
             <div class="cards">
+
                 <div class="card">
                     <p>Air Quality Index</p>
                     <h2 id="aqi">--</h2>
-                    <span id="aqi-label">Loading...</span>
+                    <span id="aqi-label">Awaiting AQI data</span>
                 </div>
+
                 <div class="card">
                     <p>PM2.5</p>
                     <h2 id="pm25">--</h2>
                     <span>µg/m³</span>
                 </div>
+
                 <div class="card">
                     <p>PM10</p>
                     <h2 id="pm10">--</h2>
                     <span>µg/m³</span>
                 </div>
+
                 <div class="card">
                     <p>Temperature</p>
                     <h2 id="temperature">--</h2>
                     <span>°C</span>
                 </div>
+
             </div>
         </section>
 
+        <!-- Pollution Monitoring Chart -->
         <section id="monitoring">
             <h2>Pollution Monitoring</h2>
+
+            <p>Sample PM2.5 trend (demonstration data)</p>
+
             <div class="chart-container">
                 <canvas id="pollutionChart"></canvas>
             </div>
         </section>
 
+        <!-- Bengaluru Pollution Map -->
+        <section id="pollutionMapSection" class="map-section">
+            <h2>Bengaluru Pollution Map</h2>
+
+            <div id="pollutionMap"></div>
+        </section>
+
+        <!-- AI Predictions -->
         <section id="predictions">
             <h2>AI Pollution Prediction</h2>
+
             <div class="prediction-card">
                 <p>Explore predicted air quality using our AI model.</p>
-                <button id="predictBtn">Generate Prediction</button>
-                <h3 id="predictionResult">Prediction will appear here.</h3>
+
+                <button id="predictBtn">
+                    Generate Prediction
+                </button>
+
+                <h3 id="predictionResult">
+                    Prediction will appear here.
+                </h3>
             </div>
         </section>
 
+        <!-- About Project -->
         <section id="about">
             <h2>About AeroVision AI</h2>
+
             <p>
                 AeroVision AI explores air pollution patterns,
                 monitors environmental indicators and predicts
                 air quality using data science and machine learning.
+                Our goal is to understand pollution patterns across
+                Bengaluru and support better environmental decisions.
             </p>
         </section>
 
+        <!-- Footer -->
         <footer>
             © 2026 AeroVision AI | Built by Team Bengaluru
         </footer>
+
     </main>
 
+    <!-- Leaflet Map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Main JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>

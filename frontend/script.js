@@ -1,94 +1,263 @@
 
-// AeroVision AI - Dashboard functionality
+// ==========================================
+// AEROVISION AI - DASHBOARD
+// ==========================================
 
-// 1. Sample pollution readings
-const pollutionData = {
-    aqi: 78,
-    pm25: 32,
-    pm10: 65,
-    temperature: 29
-};
 
-// Display readings
-document.getElementById("aqi").textContent = pollutionData.aqi;
-document.getElementById("pm25").textContent = pollutionData.pm25;
-document.getElementById("pm10").textContent = pollutionData.pm10;
-document.getElementById("temperature").textContent =
-    pollutionData.temperature;
+// ==========================================
+// 1. CONNECT TO BACKEND
+// ==========================================
 
-document.getElementById("aqi-label").textContent = "Moderate";
+const API_BASE_URL =
+    "https://aerovision-backend-jzs0.onrender.com";
 
-// 2. Pollution monitoring chart
-const chartCanvas = document.getElementById("pollutionChart");
 
-new Chart(chartCanvas, {
-    type: "line",
+// ==========================================
+// 2. FETCH POLLUTION DATA
+// ==========================================
 
-    data: {
-        labels: [
-            "6 AM",
-            "8 AM",
-            "10 AM",
-            "12 PM",
-            "2 PM",
-            "4 PM",
-            "6 PM"
-        ],
+async function getPollutionData() {
 
-        datasets: [{
-            label: "PM2.5 Levels",
-            data: [18, 24, 35, 42, 38, 30, 25],
+    try {
 
-            borderColor: "#38d9a9",
-            backgroundColor: "rgba(56, 217, 169, 0.15)",
-            borderWidth: 3,
-            fill: true,
-            tension: 0.4
-        }]
-    },
+        const response = await fetch(
+            `${API_BASE_URL}/api/pollution`
+        );
 
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
+        if (!response.ok) {
+            throw new Error("Could not fetch pollution data");
+        }
 
-        plugins: {
-            legend: {
-                labels: {
-                    color: "#e5edf7"
-                }
-            }
+        const result = await response.json();
+
+        if (result.status !== "success" || !result.summary) {
+            throw new Error("Pollution data unavailable");
+        }
+
+        const data = result.summary;
+
+        // Display actual backend values
+
+        document.getElementById("pm25").textContent =
+            data.average_PM2_5 ?? "--";
+
+        document.getElementById("pm10").textContent =
+            data.average_PM10 ?? "--";
+
+        console.log("Backend pollution data:", data);
+
+    }
+
+    catch (error) {
+
+        console.error("Backend error:", error);
+
+    }
+
+}
+
+getPollutionData();
+
+
+// ==========================================
+// 3. POLLUTION MONITORING CHART
+// ==========================================
+
+const chartCanvas =
+    document.getElementById("pollutionChart");
+
+if (chartCanvas && typeof Chart !== "undefined") {
+
+    new Chart(chartCanvas, {
+
+        type: "line",
+
+        data: {
+
+            labels: [
+                "6 AM",
+                "8 AM",
+                "10 AM",
+                "12 PM",
+                "2 PM",
+                "4 PM",
+                "6 PM"
+            ],
+
+            datasets: [{
+
+                label: "PM2.5 Levels (Sample Data)",
+
+                data: [18, 24, 35, 42, 38, 30, 25],
+
+                borderColor: "#38d9a9",
+
+                backgroundColor: "rgba(56, 217, 169, 0.15)",
+
+                borderWidth: 3,
+
+                fill: true,
+
+                tension: 0.4
+
+            }]
+
         },
 
-        scales: {
-            x: {
-                ticks: {
-                    color: "#a8b8cb"
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    labels: {
+
+                        color: "#e5edf7"
+
+                    }
+
                 }
+
             },
 
-            y: {
-                beginAtZero: true,
-                ticks: {
-                    color: "#a8b8cb"
+            scales: {
+
+                x: {
+
+                    ticks: {
+
+                        color: "#a8b8cb"
+
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        color: "#a8b8cb"
+
+                    }
+
                 }
+
             }
+
         }
-    }
-});
 
-// 3. Demo AI prediction
-document.getElementById("predictBtn").addEventListener("click", function () {
+    });
 
-    const result = document.getElementById("predictionResult");
+}
 
-    result.textContent = "Analysing pollution patterns...";
+else {
 
-    setTimeout(function () {
+    console.warn("Chart.js or chart canvas not found.");
+
+}
+
+
+// ==========================================
+// 4. DEMO AI PREDICTION
+// ==========================================
+
+const predictBtn =
+    document.getElementById("predictBtn");
+
+if (predictBtn) {
+
+    predictBtn.addEventListener("click", function () {
+
+        const result =
+            document.getElementById("predictionResult");
+
+        if (!result) return;
+
         result.textContent =
-            "Demo Prediction: AQI may remain around 80. Moderate air quality expected.";
-    }, 1000);
+            "Analysing pollution patterns...";
 
-});
+        setTimeout(function () {
 
-// 4. Console confirmation
-console.log("AeroVision AI dashboard loaded successfully!");
+            result.textContent =
+                "Demo Prediction: AQI may remain around 80. Moderate air quality expected. This is sample output, not an actual ML prediction.";
+
+        }, 1000);
+
+    });
+
+}
+
+
+// ==========================================
+// 5. BENGALURU INTERACTIVE MAP
+// ==========================================
+
+const mapContainer =
+    document.getElementById("pollutionMap");
+
+if (mapContainer && typeof L !== "undefined") {
+
+    // Initialize Bengaluru map
+
+    const map = L.map("pollutionMap").setView(
+        [12.9716, 77.5946],
+        11
+    );
+
+    // OpenStreetMap alternative tile provider
+    // No API key normally required
+
+    L.tileLayer(
+        "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+        {
+
+            attribution:
+                "&copy; OpenStreetMap contributors",
+
+            maxZoom: 19,
+
+            crossOrigin: true
+
+        }
+    ).addTo(map);
+
+    // Add Bengaluru marker
+
+    L.marker([12.9716, 77.5946])
+
+        .addTo(map)
+
+        .bindPopup(
+            "<b>Bengaluru</b><br>Air Pollution Monitoring"
+        )
+
+        .openPopup();
+
+    console.log(
+        "Bengaluru interactive map initialized!"
+    );
+
+}
+
+else {
+
+    console.warn(
+        "Leaflet or pollution map container not found."
+    );
+
+}
+
+
+// ==========================================
+// 6. DASHBOARD LOADED
+// ==========================================
+
+console.log(
+    "AeroVision AI dashboard loaded successfully!"
+);
