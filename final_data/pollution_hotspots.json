@@ -1,0 +1,578 @@
+[
+  {
+    "latitude": 12.956000000000016,
+    "longitude": 77.62999999999992,
+    "PM2_5": 74.57,
+    "PM10": 111.28,
+    "NO2": 69.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.6379999999999,
+    "PM2_5": 74.02,
+    "PM10": 111.74,
+    "NO2": 69.1,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.954000000000015,
+    "longitude": 77.63399999999992,
+    "PM2_5": 73.98,
+    "PM10": 111.78,
+    "NO2": 69.05,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.914000000000001,
+    "longitude": 77.62799999999993,
+    "PM2_5": 72.71,
+    "PM10": 115.13,
+    "NO2": 70.03,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.63399999999992,
+    "PM2_5": 71.28,
+    "PM10": 127.28,
+    "NO2": 68.44,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.63199999999992,
+    "PM2_5": 71.27,
+    "PM10": 127.26,
+    "NO2": 68.44,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.928000000000006,
+    "longitude": 77.61999999999995,
+    "PM2_5": 69.18,
+    "PM10": 109.6,
+    "NO2": 60.14,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.914000000000001,
+    "longitude": 77.62399999999994,
+    "PM2_5": 67.82,
+    "PM10": 111.04,
+    "NO2": 64.56,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.63599999999991,
+    "PM2_5": 67.6,
+    "PM10": 106.81,
+    "NO2": 62.04,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.954000000000015,
+    "longitude": 77.62999999999992,
+    "PM2_5": 67.56,
+    "PM10": 106.74,
+    "NO2": 62.0,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.954000000000015,
+    "longitude": 77.63199999999992,
+    "PM2_5": 67.53,
+    "PM10": 106.72,
+    "NO2": 62.0,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.63199999999992,
+    "PM2_5": 67.27,
+    "PM10": 111.25,
+    "NO2": 62.14,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.63399999999992,
+    "PM2_5": 67.26,
+    "PM10": 111.2,
+    "NO2": 62.11,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.62999999999992,
+    "PM2_5": 67.12,
+    "PM10": 113.52,
+    "NO2": 62.36,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.62999999999992,
+    "PM2_5": 67.04,
+    "PM10": 113.5,
+    "NO2": 62.32,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.63199999999992,
+    "PM2_5": 67.03,
+    "PM10": 113.51,
+    "NO2": 62.32,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.63399999999992,
+    "PM2_5": 67.02,
+    "PM10": 113.52,
+    "NO2": 62.32,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.63599999999991,
+    "PM2_5": 66.99,
+    "PM10": 113.56,
+    "NO2": 62.32,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.6379999999999,
+    "PM2_5": 65.86,
+    "PM10": 114.76,
+    "NO2": 64.05,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.918000000000003,
+    "longitude": 77.63199999999992,
+    "PM2_5": 65.63,
+    "PM10": 102.75,
+    "NO2": 60.07,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.91,
+    "longitude": 77.64399999999989,
+    "PM2_5": 65.63,
+    "PM10": 102.75,
+    "NO2": 60.07,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.914000000000001,
+    "longitude": 77.6379999999999,
+    "PM2_5": 65.63,
+    "PM10": 102.75,
+    "NO2": 60.07,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.6399999999999,
+    "PM2_5": 65.54,
+    "PM10": 119.5,
+    "NO2": 62.14,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.6379999999999,
+    "PM2_5": 65.49,
+    "PM10": 116.51,
+    "NO2": 60.41,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.932000000000007,
+    "longitude": 77.61399999999996,
+    "PM2_5": 65.45,
+    "PM10": 107.61,
+    "NO2": 61.48,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.63599999999991,
+    "PM2_5": 65.21,
+    "PM10": 119.09,
+    "NO2": 61.8,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.918000000000003,
+    "longitude": 77.62199999999994,
+    "PM2_5": 62.94,
+    "PM10": 103.06,
+    "NO2": 58.21,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.926000000000005,
+    "longitude": 77.62399999999994,
+    "PM2_5": 62.48,
+    "PM10": 97.68,
+    "NO2": 55.44,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.924000000000005,
+    "longitude": 77.62799999999993,
+    "PM2_5": 62.48,
+    "PM10": 97.69,
+    "NO2": 55.45,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.62399999999994,
+    "PM2_5": 62.34,
+    "PM10": 98.25,
+    "NO2": 55.32,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.960000000000017,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.99,
+    "PM10": 93.95,
+    "NO2": 52.79,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.954000000000015,
+    "longitude": 77.64599999999989,
+    "PM2_5": 61.98,
+    "PM10": 93.96,
+    "NO2": 52.79,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.956000000000016,
+    "longitude": 77.64599999999989,
+    "PM2_5": 61.98,
+    "PM10": 93.94,
+    "NO2": 52.79,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.924000000000005,
+    "longitude": 77.62599999999993,
+    "PM2_5": 61.91,
+    "PM10": 100.59,
+    "NO2": 54.59,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.922000000000004,
+    "longitude": 77.62999999999992,
+    "PM2_5": 61.88,
+    "PM10": 100.51,
+    "NO2": 54.56,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.920000000000003,
+    "longitude": 77.63199999999992,
+    "PM2_5": 61.86,
+    "PM10": 100.46,
+    "NO2": 54.54,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.922000000000004,
+    "longitude": 77.62799999999993,
+    "PM2_5": 61.85,
+    "PM10": 100.44,
+    "NO2": 54.52,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.924000000000005,
+    "longitude": 77.62399999999994,
+    "PM2_5": 61.81,
+    "PM10": 100.38,
+    "NO2": 54.46,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.930000000000007,
+    "longitude": 77.62199999999994,
+    "PM2_5": 61.81,
+    "PM10": 100.34,
+    "NO2": 54.88,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.62799999999993,
+    "PM2_5": 61.5,
+    "PM10": 95.06,
+    "NO2": 54.44,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.916000000000002,
+    "longitude": 77.62599999999993,
+    "PM2_5": 61.48,
+    "PM10": 102.94,
+    "NO2": 59.72,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.91,
+    "longitude": 77.62999999999992,
+    "PM2_5": 61.48,
+    "PM10": 102.94,
+    "NO2": 59.72,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.912,
+    "longitude": 77.6399999999999,
+    "PM2_5": 61.46,
+    "PM10": 94.46,
+    "NO2": 57.0,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.62599999999993,
+    "PM2_5": 61.46,
+    "PM10": 94.96,
+    "NO2": 54.4,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.960000000000017,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.05,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.958000000000016,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.05,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.956000000000016,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.07,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.64599999999989,
+    "PM2_5": 61.33,
+    "PM10": 95.17,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.958000000000016,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.06,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.944000000000011,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.08,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.94200000000001,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.07,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.954000000000015,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.09,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.956000000000016,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.07,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.954000000000015,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.09,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.33,
+    "PM10": 95.12,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.946000000000012,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.32,
+    "PM10": 95.1,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.952000000000014,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.32,
+    "PM10": 95.15,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.32,
+    "PM10": 95.13,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.946000000000012,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.32,
+    "PM10": 95.1,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.32,
+    "PM10": 95.13,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.64799999999988,
+    "PM2_5": 61.32,
+    "PM10": 95.17,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.948000000000013,
+    "longitude": 77.64999999999988,
+    "PM2_5": 61.32,
+    "PM10": 95.11,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.950000000000014,
+    "longitude": 77.64599999999989,
+    "PM2_5": 61.31,
+    "PM10": 95.32,
+    "NO2": 53.68,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.94200000000001,
+    "longitude": 77.60799999999998,
+    "PM2_5": 61.06,
+    "PM10": 99.72,
+    "NO2": 57.59,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.912,
+    "longitude": 77.63199999999992,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.912,
+    "longitude": 77.63399999999992,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.91,
+    "longitude": 77.63399999999992,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.91,
+    "longitude": 77.63599999999991,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.918000000000003,
+    "longitude": 77.62799999999993,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.916000000000002,
+    "longitude": 77.62999999999992,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.914000000000001,
+    "longitude": 77.63199999999992,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  },
+  {
+    "latitude": 12.920000000000003,
+    "longitude": 77.62599999999993,
+    "PM2_5": 61.01,
+    "PM10": 97.17,
+    "NO2": 57.99,
+    "pollution_level": "High"
+  }
+]
