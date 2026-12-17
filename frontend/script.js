@@ -15,19 +15,13 @@ async function getPollutionData() {
             throw new Error("Could not fetch pollution data");
         }
 
-        const result = await response.json();
-
-        if (result.status !== "success" || !result.summary) {
-            throw new Error("Pollution data unavailable");
-        }
-
-        const data = result.summary;
+        const data = await response.json();
 
         document.getElementById("pm25").textContent =
-            data.average_PM2_5 ?? "--";
+            data.average_pm25 ?? "--";
 
         document.getElementById("pm10").textContent =
-            data.average_PM10 ?? "--";
+            data.average_pm10 ?? "--";
 
         console.log("Pollution data loaded:", data);
 
@@ -419,6 +413,7 @@ if (mapContainer && maplibregl) {
     console.warn(
         "MapLibre or map container not found."
     );
+
 }
 
 
