@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroVision — Urban Atmosphere Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+<div class="page-shell">
+
+    <aside class="sidebar">
+        <a href="#dashboard" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>
+                <strong>AEROVISION</strong>
+                <small>ATMOSPHERE ATLAS</small>
+            </span>
+        </a>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active"><span>01</span> Overview</a>
+            <a href="#monitoring" class="nav-link"><span>02</span> Monitoring</a>
+            <a href="#pollutionMapSection" class="nav-link"><span>03</span> City atlas</a>
+            <a href="#predictions" class="nav-link"><span>04</span> Predictions</a>
+            <a href="#about" class="nav-link"><span>05</span> Research notes</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="location-mark">
+                <span class="location-dot"></span>
+                BENGALURU, INDIA
+            </div>
+            <p>AN ENVIRONMENTAL INTELLIGENCE PROJECT</p>
+        </div>
+    </aside>
+
+    <main>
+        <header class="topbar">
+            <div class="breadcrumb">
+                ENVIRONMENTAL DATA <span>/</span> CITY INTELLIGENCE
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM CONNECTED
+            </div>
+        </header>
+
+        <section id="dashboard" class="hero-section">
+            <div class="hero-copy">
+                <p class="eyebrow">FIELD REPORT / 001 — BENGALURU</p>
+                <h1>Reading the<br><em>urban atmosphere.</em></h1>
+                <p class="hero-description">
+                    An exploration of air quality, environmental
+                    patterns and the changing atmosphere of Bengaluru.
+                </p>
+                <a href="#monitoring" class="text-link">
+                    EXPLORE THE DATA <span>↘</span>
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <div class="art-label">12°58' N / 77°35' E</div>
+                <div class="contour-art"></div>
+                <div class="art-center">
+                    <span>BLR</span>
+                    <small>URBAN REGION</small>
+                </div>
+                <div class="art-bottom">
+                    ATMOSPHERIC STUDY <span>2026</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / CURRENT OBSERVATIONS</p>
+                    <h2>Atmospheric indicators</h2>
+                </div>
+                <span class="data-note">ESTIMATED GRID DATA</span>
+            </div>
+
+            <div class="metrics-grid">
+                <article class="metric-card metric-featured">
+                    <div class="metric-top">
+                        <span>PM2.5</span><span class="metric-index">01</span>
+                    </div>
+                    <div class="metric-value">
+                        <strong id="pm25">--</strong><small>µg/m³</small>
+                    </div>
+                    <p>Fine particulate matter</p>
+                    <div class="metric-line"></div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>PM10</span><span class="metric-index">02</span>
+                    </div>
+                    <div class="metric-value">
+                        <strong id="pm10">--</strong><small>µg/m³</small>
+                    </div>
+                    <p>Coarse particulate matter</p>
+                    <div class="metric-line"></div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>AQI</span><span class="metric-index">03</span>
+                    </div>
+                    <div class="metric-value">
+                        <strong id="aqi">--</strong>
+                    </div>
+                    <p id="aqi-label">Awaiting AQI data</p>
+                    <div class="metric-line"></div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>TEMPERATURE</span><span class="metric-index">04</span>
+                    </div>
+                    <div class="metric-value">
+                        <strong id="temperature">--</strong><small>°C</small>
+                    </div>
+                    <p>Weather data pending</p>
+                    <div class="metric-line"></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="monitoring" class="monitoring-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / DATA EXPLORATION</p>
+                    <h2>Pollution through the day</h2>
+                </div>
+                <span class="data-note">DEMONSTRATION SERIES</span>
+            </div>
+
+            <div class="chart-panel">
+                <div class="chart-intro">
+                    <div>
+                        <h3>PM2.5 concentration</h3>
+                        <p>Illustrative values · Not historical measurements</p>
+                    </div>
+                    <span class="chart-unit">µg/m³</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="pollutionChart"></canvas>
+                </div>
+
+                <div class="chart-footnote">
+                    <span>DATA VISUALISATION / 001</span>
+                    <span>ILLUSTRATIVE DATA ONLY</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="pollutionMapSection" class="map-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / GEOSPATIAL EXPLORATION</p>
+                    <h2>The Bengaluru atlas</h2>
+                </div>
+                <span class="data-note">3D CITY VIEW</span>
+            </div>
+
+            <div class="map-panel">
+                <div class="map-header">
+                    <div>
+                        <h3>Urban geography</h3>
+                        <p>Explore Bengaluru through an interactive 3D city view.</p>
+                    </div>
+                    <span class="map-coordinate">12.9716° N · 77.5946° E</span>
+                </div>
+
+                <div id="pollutionMap"></div>
+
+                <div class="pollution-legend">
+                    <span class="legend-title">POLLUTION LEVEL KEY</span>
+
+                    <div class="legend-items">
+                        <span><i class="legend-dot low"></i> Low</span>
+                        <span><i class="legend-dot moderate"></i> Moderate</span>
+                        <span><i class="legend-dot high"></i> High</span>
+                        <span><i class="legend-dot very-high"></i> Very High</span>
+                    </div>
+                </div>
+
+                <div class="map-footer">
+                    <span>SATELLITE / ESRI · 3D BUILDINGS / OPENFREEMAP</span>
+                    <span>POLLUTION OVERLAY NOT YET CONNECTED</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="predictions" class="prediction-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">04 / MACHINE LEARNING</p>
+                    <h2>Looking ahead</h2>
+                </div>
+                <span class="data-note">MODEL INTEGRATION PENDING</span>
+            </div>
+
+            <div class="prediction-panel">
+                <div class="prediction-copy">
+                    <span class="prediction-number">RESEARCH NOTE / 004</span>
+                    <h3>Can we anticipate<br>the air we breathe?</h3>
+                    <p>
+                        The project aims to use machine learning
+                        to explore pollution patterns and investigate
+                        potential changes in air quality.
+                    </p>
+                    <button id="predictBtn">
+                        Generate demo prediction <span>↗</span>
+                    </button>
+                </div>
+
+                <div class="prediction-output">
+                    <span>MODEL OUTPUT</span>
+                    <h3 id="predictionResult">
+                        Awaiting demonstration run.
+                    </h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <p class="eyebrow">05 / ABOUT THIS PROJECT</p>
+
+            <div class="about-layout">
+                <h2>
+                    Cities leave<br>
+                    <em>an atmospheric footprint.</em>
+                </h2>
+
+                <div>
+                    <p>
+                        AeroVision AI is an environmental intelligence
+                        project focused on understanding air pollution
+                        patterns across Bengaluru.
+                    </p>
+                    <p>
+                        By bringing together environmental datasets,
+                        geospatial exploration and machine learning,
+                        the project aims to make complex atmospheric
+                        information easier to understand.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>AEROVISION AI © 2026</span>
+            <span>BUILT FOR A CLEARER PERSPECTIVE.</span>
+            <span class="source-credits">
+                SOURCES: WEATHER API · POLLUTION GRID DATA · OPENSTREETMAP · ESRI
+                <br>ML MODEL INTEGRATION PENDING
+            </span>
+        </footer>
+    </main>
+</div>
+
+<script type="module">
+    import * as maplibregl from
+        "https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs";
+
+    window.maplibregl = maplibregl;
+
+    const appScript = document.createElement("script");
+    appScript.src = "script.js";
+
+    appScript.onerror = function () {
+        console.error("Could not load script.js");
+    };
+
+    document.body.appendChild(appScript);
+</script>
+
+</body>
+</html> add to this wihtou chaging anything else
