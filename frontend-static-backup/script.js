@@ -7,40 +7,7 @@ const BENGALURU_LON = 77.5946;
 
 
 // ==========================================
-// 1. FETCH POLLUTION DATA
-// ==========================================
-
-async function getPollutionData() {
-    try {
-        const response = await fetch(
-            `${API_BASE_URL}/api/pollution`
-        );
-
-        if (!response.ok) {
-            throw new Error("Could not fetch pollution data");
-        }
-
-        const data = await response.json();
-
-        console.log("Pollution data loaded:", data);
-
-        updateValue("pm25", data.average_pm25);
-        updateValue("pm10", data.average_pm10);
-
-        // Calculate estimated US AQI from PM2.5
-        if (data.average_pm25 != null) {
-            const aqi = calculatePM25AQI(data.average_pm25);
-            updateValue("aqi", aqi);
-        }
-
-    } catch (error) {
-        console.error("Pollution API error:", error);
-    }
-}
-
-
-// ==========================================
-// 2. UPDATE DASHBOARD VALUES
+// 1. UPDATE DASHBOARD VALUES
 // ==========================================
 
 function updateValue(id, value) {
@@ -53,7 +20,57 @@ function updateValue(id, value) {
 
 
 // ==========================================
-// 3. CALCULATE ESTIMATED US AQI FROM PM2.5
+// 2. FETCH POLLUTION DATA
+// ==========================================
+
+async function getPollutionData() {
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/pollution`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Pollution API error: ${response.status}`);
+        }
+
+        // Backend returns a direct JSON object.
+        // It does NOT return result.summary.
+
+        const data = await response.json();
+
+        console.log("Pollution data loaded:", data);
+
+        updateValue("pm25", data.average_pm25?.toFixed(2));
+        updateValue("pm10", data.average_pm10?.toFixed(2));
+
+        // Calculate estimated US AQI using PM2.5.
+
+        if (data.average_pm25 !== null &&
+            data.average_pm25 !== undefined) {
+
+            const aqi = calculatePM25AQI(data.average_pm25);
+
+            updateValue("aqi", aqi);
+
+            const aqiLabel = document.getElementById("aqi-label");
+
+            if (aqiLabel) {
+                aqiLabel.textContent = "Estimated US AQI";
+            }
+        }
+
+    } catch (error) {
+
+        console.error("Pollution API error:", error);
+
+    }
+}
+
+
+// ==========================================
+// 3. CALCULATE ESTIMATED US AQI
 // ==========================================
 
 function calculatePM25AQI(pm25) {
@@ -88,7 +105,7 @@ function calculatePM25AQI(pm25) {
 
 
 // ==========================================
-// 4. FETCH TEMPERATURE USING OPEN-METEO
+// 4. FETCH BENGALURU TEMPERATURE
 // ==========================================
 
 async function getWeatherData() {
@@ -106,8 +123,7 @@ async function getWeatherData() {
 
         const data = await response.json();
 
-        const temperature =
-            data.current.temperature_2m;
+        const temperature = data.current.temperature_2m;
 
         updateValue("temperature", temperature);
 
